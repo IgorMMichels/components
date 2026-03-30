@@ -1,0 +1,35 @@
+<script setup>
+  defineProps(['nome', 'tipo', 'basic'])
+</script>
+
+<template>
+  <button :class="[basic, tipo]">
+    <slot></slot>
+  </button>
+</template>
+
+<style scoped>
+.btn {
+  background-color: grey;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  margin: 1px;
+  border-radius: 5px;
+}
+
+.btn.salvar {
+  background-color: green;
+  color: white;
+}
+
+.btn.cancelar {
+  background-color: red;
+  color: white;
+}
+.btn.alerta {
+  background-color: yellow;
+  color: black;
+}
+</style>
