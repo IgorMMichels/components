@@ -1,9 +1,11 @@
 <script setup>
   defineProps(['nome', 'tipo', 'basic'])
+
+  const emit = defineEmits(['clique'])
 </script>
 
 <template>
-  <button :class="[basic, tipo]">
+  <button :class="[basic, tipo]" @click.prevent="emit('clique', nome)">
     <slot></slot>
   </button>
 </template>
@@ -31,5 +33,18 @@
 .btn.alerta {
   background-color: yellow;
   color: black;
+}
+
+.btn.novo {
+  background-color: #3B82F6;
+  color: white;
+}
+.btn.editar {
+  background-color: #8B5CF6;
+  color: black;
+}
+.btn.excluir {
+  background-color: #1F2937;
+  color: white;
 }
 </style>
